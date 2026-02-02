@@ -1,10 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const stylableDisplay = localFont({
+  src: [
+    {
+      path: "../public/fonts/Stylable-display-light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/Stylable-display-light-italic.otf",
+      weight: "300",
+      style: "italic",
+    },
+  ],
+  variable: "--font-stylableDisplay",
+  display: "swap",
+  preload: true,
+});
+
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
+  variable: "--font-hankenGrotesk",
 });
 
 const geistMono = Geist_Mono({
@@ -23,9 +42,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={hankenGrotesk.variable}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${hankenGrotesk.variable} ${stylableDisplay.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>
