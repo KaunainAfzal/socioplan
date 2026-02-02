@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
+import { ConvexClientProvider } from "@/service-providers/ConvexClientProvider";
 
 const stylableDisplay = localFont({
   src: [
@@ -46,7 +47,7 @@ export default function RootLayout({
       <body
         className={`${hankenGrotesk.variable} ${stylableDisplay.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ConvexClientProvider>{children}</ConvexClientProvider>
       </body>
     </html>
   );
