@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local";
-import { ConvexClientProvider } from "@/service-providers/ConvexClientProvider";
+import { ConvexClientProvider } from "@/services/convex/ConvexClientProvider";
 
 const stylableDisplay = localFont({
   src: [
